@@ -1,0 +1,9 @@
+{
+  "name": "HYPERX FLIP",
+  "short_name": "HYPERX FLIP",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0c0917",
+  "theme_color": "#100b20",
+  "description": "Учёт перепродажи игровых девайсов"
+}

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#100b20">
+<meta name="description" content="HYPERX FLIP — учёт перепродажи игровых девайсов">
+<link rel="manifest" href="manifest.webmanifest">
+<title>HYPERX FLIP</title>
+<style>
+:root{--bg:#0c0917;--panel:#171128;--panel2:#21183a;--purple:#a855f7;--pink:#ec4899;--cyan:#42d9ff;--text:#f7f2ff;--muted:#aaa0c1;--green:#4ade80;--red:#fb7185}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 20% 0%,#30204e 0,transparent 40%),radial-gradient(ellipse at 90% 15%,#172b4b 0,transparent 30%),var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:38px 38px}
+.garland{height:7px;background:repeating-linear-gradient(90deg,#4ade80 0 10px,#ec4899 10px 20px,#42d9ff 20px 30px,#facc15 30px 40px);box-shadow:0 0 18px #a855f7}
+.app{max-width:1050px;margin:auto;padding:18px 16px 40px;position:relative}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:10px 0 22px}
+.brand{display:flex;align-items:center;gap:11px}.logo{width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,#a855f7,#ec4899);display:grid;place-items:center;font-weight:1000;font-size:19px;box-shadow:0 0 25px #a855f766}
+h1{font-size:21px;letter-spacing:1.5px;margin:0}.sub{font-size:11px;color:var(--muted);letter-spacing:2px}
+.pill{border:1px solid #4b356b;background:#1c1430;color:#d9c7ff;padding:7px 11px;border-radius:99px;font-size:11px}
+nav{display:flex;gap:8px;overflow:auto;padding:3px 0 14px}
+nav button,.btn{border:1px solid #453260;background:#1a1330;color:#e9ddff;padding:10px 14px;border-radius:12px;font-weight:700;white-space:nowrap}
+nav button.active,.btn.primary{background:linear-gradient(135deg,#8b5cf6,#c026d3);border-color:transparent;color:white;box-shadow:0 5px 22px #9333ea44}
+.hero{background:linear-gradient(120deg,#271744dd,#17223ddd);border:1px solid #503575;border-radius:20px;padding:19px;margin-bottom:16px;position:relative;overflow:hidden}
+.hero:after{content:"❄";position:absolute;right:22px;top:-22px;font-size:110px;color:#b9a0ff;opacity:.12}
+.eyebrow{color:var(--cyan);font-size:11px;letter-spacing:2px;font-weight:800}.hero h2{font-size:24px;margin:6px 0}.hero p{color:#c5badb;margin:0;max-width:600px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0 20px}
+.stat,.panel,.product{background:linear-gradient(145deg,#1b1430,#151022);border:1px solid #38284f;border-radius:17px;padding:15px;box-shadow:0 8px 25px #0002}
+.stat small{color:var(--muted);display:block;font-size:11px}.stat strong{font-size:21px;display:block;margin-top:5px}.positive{color:var(--green)}.negative{color:var(--red)}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:18px 0 12px}.section-head h3{margin:0;font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.product{position:relative;overflow:hidden}.product:before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:linear-gradient(var(--purple),var(--cyan))}
+.product-top{display:flex;justify-content:space-between;gap:8px;align-items:start}.product h4{margin:0 0 8px;font-size:16px}.tag{font-size:10px;padding:4px 8px;border-radius:99px;background:#35234f;color:#d8c5ff;white-space:nowrap}.tag.sold{background:#123c31;color:#86efac}
+.meta{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.meta div{background:#0f0b1b;padding:9px;border-radius:10px}.meta small{display:block;color:var(--muted);font-size:10px}.meta b{font-size:14px}
+.profit{border-top:1px solid #38284f;padding-top:10px;display:flex;justify-content:space-between;align-items:center;font-weight:800}
+.actions{display:flex;gap:7px;margin-top:12px}.actions button{flex:1;padding:9px 8px;font-size:12px}
+button{cursor:pointer;font:inherit}.btn.small{padding:8px 10px;font-size:12px}.btn.danger{border-color:#713044;color:#fda4af;background:#2a1320}
+.empty{text-align:center;padding:35px 15px;color:var(--muted);border:1px dashed #4b3b62;border-radius:16px}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:11px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:11px;color:var(--muted)}
+input,textarea,select{width:100%;background:#0e0a19;border:1px solid #4a3864;color:white;border-radius:11px;padding:12px;font:inherit;outline:none}input:focus,textarea:focus{border-color:var(--purple)}
+.form-actions{display:flex;gap:9px;margin-top:14px}.form-actions button{flex:1}
+.hidden{display:none!important}
+.chart{display:flex;align-items:end;gap:8px;height:150px;padding:12px 4px 0;border-bottom:1px solid #4b3b62}.barwrap{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:end;height:100%;gap:6px}.bar{width:min(34px,75%);min-height:3px;border-radius:7px 7px 2px 2px;background:linear-gradient(180deg,var(--cyan),var(--purple));box-shadow:0 0 12px #a855f755}.barwrap small{font-size:10px;color:var(--muted)}
+.rowline{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #302441;color:#d9d0e9}
+.note{color:var(--muted);font-size:11px;margin-top:12px}.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#2a1b43;border:1px solid #7653a2;padding:11px 16px;border-radius:12px;box-shadow:0 8px 30px #0008;z-index:10}
+footer{text-align:center;color:#766b8d;font-size:10px;margin-top:30px;letter-spacing:1px}
+@media(max-width:650px){.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.app{padding:13px 12px 30px}.hero h2{font-size:21px}.stat strong{font-size:19px}}
+</style>
+</head>
+<body><div class="garland"></div><main class="app">
+<header><div class="brand"><div class="logo">HF</div><div><h1>HYPERX FLIP</h1><div class="sub">DEVICE RESALE • WINTER EDITION</div></div></div><span class="pill">❄ WINTER 2021</span></header>
+<section class="hero"><div class="eyebrow">YOUR PERSONAL MARKETPLACE</div><h2>Покупай. Продавай. Забирай прибыль.</h2><p>Весь твой флип-бизнес в одном месте — от закупки девайса до чистого заработка.</p></section>
+<nav><button class="active" data-tab="home">Обзор</button><button data-tab="items">Товары</button><button data-tab="analytics">Аналитика</button><button data-tab="backup">Резервная копия</button></nav>
+<section id="home">
+<div class="stats">
+<div class="stat"><small>Чистая прибыль</small><strong id="sProfit" class="positive">0 ₴</strong></div>
+<div class="stat"><small>Выручка</small><strong id="sRevenue">0 ₴</strong></div>
+<div class="stat"><small>Вложено в товар</small><strong id="sInvested">0 ₴</strong></div>
+<div class="stat"><small>Продано товаров</small><strong id="sSold">0</strong></div>
+</div>
+<div class="section-head"><h3>⚡ Последние товары</h3><button class="btn small primary" id="quickAdd">＋ Добавить</button></div>
+<div id="recent" class="grid"></div>
+</section>
+<section id="items" class="hidden">
+<div class="section-head"><h3>📦 Мой склад</h3><button class="btn primary small" id="addBtn">＋ Новый товар</button></div>
+<div class="panel hidden" id="addPanel">
+<h3 id="formTitle" style="margin-top:0">Новая карточка товара</h3>
+<form id="itemForm"><input type="hidden" id="editId">
+<div class="formgrid">
+<div class="field full"><label>Название товара *</label><input id="name" required placeholder="Например, HyperX Alloy Origins RGB"></div>
+<div class="field"><label>Бренд / категория</label><input id="category" placeholder="HyperX / Клавиатура"></div>
+<div class="field"><label>Цена скупки (₴) *</label><input id="buy" type="number" min="0" step="1" required placeholder="700"></div>
+<div class="field full"><label>Заметка (необязательно)</label><textarea id="noteInput" rows="2" placeholder="Состояние, комплект, особенности..."></textarea></div>
+</div><div class="form-actions"><button class="btn primary" type="submit">Сохранить товар</button><button class="btn" type="button" id="cancelForm">Отмена</button></div></form>
+</div>
+<div id="allItems" class="grid"></div>
+</section>
+<section id="analytics" class="hidden">
+<div class="section-head"><h3>📈 Аналитика продаж</h3><span class="pill">За всё время</span></div>
+<div class="stats">
+<div class="stat"><small>Средняя прибыль с продажи</small><strong id="avgProfit">0 ₴</strong></div>
+<div class="stat"><small>Маржа</small><strong id="margin">0%</strong></div>
+<div class="stat"><small>В продаже</small><strong id="inStock">0</strong></div>
+<div class="stat"><small>Общий оборот</small><strong id="turnover">0 ₴</strong></div>
+</div>
+<div class="panel"><h3 style="margin:0">Прибыль по месяцам</h3><div class="chart" id="chart"></div><div class="note">График учитывает дату продажи каждого товара.</div></div>
+<div class="panel" style="margin-top:12px"><h3 style="margin-top:0">Итоги</h3><div class="rowline"><span>Всего карточек</span><b id="totalCount">0</b></div><div class="rowline"><span>Продано</span><b id="soldCount">0</b></div><div class="rowline"><span>Ожидают продажи</span><b id="stockCount">0</b></div><div class="rowline"><span>Сумма закупок проданных товаров</span><b id="soldCost">0 ₴</b></div></div>
+</section>
+<section id="backup" class="hidden">
+<div class="panel"><h3 style="margin-top:0">💾 Твои данные — под твоим контролем</h3><p style="color:var(--muted)">Товары сохраняются в памяти браузера на этом устройстве. Сделай резервную копию, чтобы не потерять учёт при очистке Safari или смене телефона.</p><div class="form-actions"><button class="btn primary" id="exportBtn">Скачать резервную копию</button><button class="btn" id="importBtn">Импортировать копию</button><input id="importFile" type="file" accept="application/json" class="hidden"></div><p class="note">Важно: данные автоматически не синхронизируются между разными устройствами. Экспортируй копию время от времени.</p></div>
+</section>
+<footer>HYPERX FLIP • MADE FOR YOUR NEXT BIG FLIP ❄</footer>
+</main><div id="toast" class="toast hidden"></div>
+<script>
+const KEY='hyperx_flip_v1';
+let items=JSON.parse(localStorage.getItem(KEY)||'[]');
+const $=id=>document.getElementById(id), money=n=>new Intl.NumberFormat('uk-UA',{maximumFractionDigits:0}).format(Number(n)||0)+' ₴';
+const save=()=>{localStorage.setItem(KEY,JSON.stringify(items));render()};
+const toast=t=>{const el=$('toast');el.textContent=t;el.classList.remove('hidden');setTimeout(()=>el.classList.add('hidden'),2200)};
+function profit(x){return Number(x.sell||0)-Number(x.buy||0)}
+function card(x){let sold=!!x.sell;return `<article class="product"><div class="product-top"><div><h4>${esc(x.name)}</h4><div class="sub">${esc(x.category||'Без категории')}</div></div><span class="tag ${sold?'sold':''}">${sold?'✓ ПРОДАНО':'● В НАЛИЧИИ'}</span></div><div class="meta"><div><small>Цена скупки</small><b>${money(x.buy)}</b></div><div><small>${sold?'Цена продажи':'Ожидаемая продажа'}</small><b>${sold?money(x.sell):'—'}</b></div></div>${sold?`<div class="profit"><span>Чистая прибыль</span><b class="${profit(x)>=0?'positive':'negative'}">${profit(x)>0?'+':''}${money(profit(x))}</b></div>`:`<div class="profit"><span>Вложено</span><b>${money(x.buy)}</b></div>`}<div class="actions">${sold?`<button class="btn small" onclick="unSell('${x.id}')">Вернуть в склад</button>`:`<button class="btn small primary" onclick="sellItem('${x.id}')">✓ Продал</button>`}<button class="btn small" onclick="editItem('${x.id}')">Изменить</button><button class="btn small danger" onclick="deleteItem('${x.id}')">✕</button></div></article>`}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render(){
+let sold=items.filter(x=>x.sell!==null&&x.sell!==undefined),stock=items.filter(x=>x.sell===null||x.sell===undefined),revenue=sold.reduce((a,x)=>a+Number(x.sell),0),cost=sold.reduce((a,x)=>a+Number(x.buy),0),p=revenue-cost,invest=stock.reduce((a,x)=>a+Number(x.buy),0);
+$('sProfit').textContent=(p>0?'+':'')+money(p);$('sProfit').className=p>=0?'positive':'negative';$('sRevenue').textContent=money(revenue);$('sInvested').textContent=money(invest);$('sSold').textContent=sold.length;
+$('recent').innerHTML=items.length?items.slice().sort((a,b)=>b.created-a.created).slice(0,4).map(card).join(''):'<div class="empty" style="grid-column:1/-1">❄ Пока здесь пусто.<br>Добавь первый девайс и начни вести учёт!</div>';
+$('allItems').innerHTML=items.length?items.slice().sort((a,b)=>b.created-a.created).map(card).join(''):'<div class="empty" style="grid-column:1/-1">Товаров пока нет. Нажми «Новый товар».</div>';
+$('avgProfit').textContent=money(sold.length?p/sold.length:0);$('margin').textContent=(revenue?Math.round(p/revenue*100):0)+'%';$('inStock').textContent=stock.length;$('turnover').textContent=money(revenue);$('totalCount').textContent=items.length;$('soldCount').textContent=sold.length;$('stockCount').textContent=stock.length;$('soldCost').textContent=money(cost);
+let months=[];for(let i=5;i>=0;i--){let d=new Date();d.setDate(1);d.setMonth(d.getMonth()-i);let key=d.getFullYear()+'-'+d.getMonth();let sum=sold.filter(x=>{let z=new Date(x.soldAt||x.created);return z.getFullYear()+'-'+z.getMonth()===key}).reduce((a,x)=>a+profit(x),0);months.push({label:d.toLocaleDateString('ru-RU',{month:'short'}),sum})}
+let max=Math.max(1,...months.map(x=>Math.max(0,x.sum)));$('chart').innerHTML=months.map(x=>`<div class="barwrap"><b style="font-size:10px">${x.sum?Math.round(x.sum):''}</b><div class="bar" style="height:${Math.max(3,Math.max(0,x.sum)/max*95)}%"></div><small>${x.label}</small></div>`).join('');
+}
+function showForm(x){$('addPanel').classList.remove('hidden');$('formTitle').textContent=x?'Изменить товар':'Новая карточка товара';$('editId').value=x?.id||'';$('name').value=x?.name||'';$('category').value=x?.category||'';$('buy').value=x?.buy??'';$('noteInput').value=x?.note||'';$('name').focus()}
+$('addBtn').onclick=()=>showForm();$('quickAdd').onclick=()=>{document.querySelector('[data-tab="items"]').click();showForm()};$('cancelForm').onclick=()=>$('addPanel').classList.add('hidden');
+$('itemForm').onsubmit=e=>{e.preventDefault();let id=$('editId').value,old=items.find(x=>x.id===id);let x={id:id||String(Date.now()),name:$('name').value.trim(),category:$('category').value.trim(),buy:Number($('buy').value),note:$('noteInput').value,sell:old?old.sell:null,soldAt:old?old.soldAt:null,created:old?old.created:Date.now()};if(old)items=items.map(a=>a.id===id?x:a);else items.push(x);$('addPanel').classList.add('hidden');save();toast(old?'Карточка обновлена':'Товар добавлен в склад')};
+window.sellItem=id=>{let x=items.find(a=>a.id===id);let v=prompt('За сколько продал товар? Цена в гривнах:',String(Number(x.buy)+300));if(v===null)return;let n=Number(v);if(!Number.isFinite(n)||n<0){toast('Введи корректную цену');return}x.sell=n;x.soldAt=Date.now();save();toast('Продажа записана!')};
+window.unSell=id=>{let x=items.find(a=>a.id===id);if(confirm('Вернуть товар в наличие?')){x.sell=null;x.soldAt=null;save();toast('Товар снова в наличии')}};
+window.editItem=id=>{let x=items.find(a=>a.id===id);document.querySelector('[data-tab="items"]').click();showForm(x)};
+window.deleteItem=id=>{if(confirm('Удалить карточку товара без возможности восстановления?')){items=items.filter(x=>x.id!==id);save();toast('Карточка удалена')}};
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(z=>z.classList.remove('active'));b.classList.add('active');['home','items','analytics','backup'].forEach(id=>$(id).classList.toggle('hidden',id!==b.dataset.tab));});
+$('exportBtn').onclick=()=>{let blob=new Blob([JSON.stringify(items,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='hyperx-flip-backup.json';a.click();URL.revokeObjectURL(a.href);toast('Копия подготовлена')};
+$('importBtn').onclick=()=>$('importFile').click();
+$('importFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let data=JSON.parse(await f.text());if(!Array.isArray(data))throw Error();if(confirm('Импорт заменит текущий список товаров. Продолжить?')){items=data;save();toast('Резервная копия импортирована')}}catch{toast('Не удалось прочитать файл копии')}e.target.value=''};
+render();
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script></body></html>
